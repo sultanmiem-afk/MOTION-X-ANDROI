@@ -14,7 +14,6 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
     private lateinit var statusText: TextView
@@ -22,7 +21,6 @@ class MainActivity : Activity() {
     private lateinit var preview: SkeletonPreviewView
     private lateinit var exportButton: Button
     private var motionFrames: List<MotionFrame> = emptyList()
-    private val worker = Executors.newSingleThreadExecutor()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -197,8 +195,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
-        worker.shutdown()
-        super.onDestroy()
+        super.onDestroy()        super.onDestroy()
     }
 
     private fun sectionTitle(value: String) = label(value, 12f, Color.rgb(125, 145, 170), true).apply {
