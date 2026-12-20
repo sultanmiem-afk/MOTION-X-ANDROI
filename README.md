@@ -1,33 +1,39 @@
 # MOTION X
 
-A mobile motion-capture studio for Android. Record or import a video, turn human movement into animation, preview it on a 3D character, and export it for use in other projects.
+An Android motion-capture studio that turns a recorded or imported video into reusable human-pose animation data.
 
-## Current foundation (v0.1.0)
+## Current version: 0.2.0
 
-- Native Android application scaffold (Kotlin).
-- Home screen and motion-capture workflow overview.
-- Record a video using the device's camera app.
-- Import an existing video from device storage.
-- GitHub Actions workflow to build and upload a debug APK.
+- Native Android app built with Kotlin.
+- Record a clip with the device camera or import a video.
+- On-device MediaPipe Pose Landmarker Lite inference.
+- Detects up to 33 body landmarks per frame.
+- Extracts estimated 3D world coordinates (meters, hip-centered) plus normalized image coordinates.
+- Displays a 2D skeleton preview.
+- Exports sampled motion frames to a structured JSON file.
+- GitHub Actions downloads the model during CI and builds a debug APK.
 
-## Roadmap
+## Processing limits
 
-1. **Pose tracking:** run on-device human pose detection on imported/recorded video.
-2. **Motion data:** convert detected landmarks into a time-based skeleton animation.
-3. **3D preview:** retarget motion onto a rigged character.
-4. **Editor:** trim, retime, and combine motion clips.
-5. **Export:** add interoperable motion formats such as BVH, then evaluate GLB/FBX workflows.
+For the first mobile build, videos are sampled every 250 ms (4 samples/second) and only the first 20 seconds are analyzed. This keeps processing and memory use manageable on phones. A person should be visible clearly with their full body in frame. Results are estimated pose landmarks, not a studio-grade optical motion-capture solve.
+
+All video analysis runs locally on the Android device. The model is downloaded during the GitHub Actions build; the app does not upload user videos to a server.
 
 ## Build
 
-Requires JDK 17, Android SDK (API 35), and Gradle 8.9.
+Requires JDK 17, Android SDK API 35, and Gradle 8.9.
+
+The workflow downloads `pose_landmarker_lite.task` into `app/src/main/assets` before running:
 
 ```bash
 gradle :app:assembleDebug
 ```
 
-The APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
+APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Notes
+## Roadmap
 
-The current version is the project foundation only. It captures/imports video; pose estimation, 3D retargeting, and animation export are planned next.
+1. Smooth landmark tracks and reduce jitter.
+2. Retarget world landmarks onto a rigged 3D character.
+3. Add a 3D preview and timeline editor.
+4. Export interoperable animation formats such as BVH, then add GLB/FBX workflows.
