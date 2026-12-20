@@ -61,7 +61,8 @@ class PoseVideoProcessor(private val context: Context) {
                     .setNumPoses(1)
                     .build()
 
-                landmarker = PoseLandmarker.createFromOptions(context, options)
+                val poseLandmarker = PoseLandmarker.createFromOptions(context, options)
+                landmarker = poseLandmarker
                 val frames = ArrayList<MotionFrame>()
                 var timeMs = 0L
                 var processed = 0
@@ -74,7 +75,7 @@ class PoseVideoProcessor(private val context: Context) {
                     if (bitmap != null) {
                         try {
                             val mpImage = BitmapImageBuilder(bitmap).build()
-                            val result = landmarker.detectForVideo(mpImage, timeMs)
+                            val result = poseLandmarker.detectForVideo(mpImage, timeMs)
                             val normalized = result.landmarks().firstOrNull()
                             val world = result.worldLandmarks().firstOrNull()
                             if (normalized != null && world != null) {
