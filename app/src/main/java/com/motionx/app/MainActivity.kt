@@ -195,7 +195,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
-        super.onDestroy()        super.onDestroy()
+        super.onDestroy()
     }
 
     private fun sectionTitle(value: String) = label(value, 12f, Color.rgb(125, 145, 170), true).apply {
